@@ -28,3 +28,19 @@ exports.sendOtpSms = async (phoneNumber, otpCode) => {
 
     return { messageId, rawText };
 }
+
+exports.sendStraightSms = async (phoneNumber, smsMessage) => {
+    const response = await axios.post(`${process.env.JASMIN_API_URL}/send`, {
+        params: {
+            username: process.env.JASMIN_USER,
+            password: process.env.JASMIN_PASS,
+            to: phoneNumber, 
+            from: process.env.JASMIN_SENDER_ID,
+            content: smsMessage,
+        },
+
+        timeout: 5000 
+    })
+
+    return response.data
+}
