@@ -4,10 +4,9 @@ const db = require('../config/db');
 exports.handleIncomingMo = async (req, res) => {
     try {
         const data = {...req.query, ...req.body} // Jasmin can send both GET/POST requests
-        const { from, to, content } = data
+        const { from, _, content } = data
 
         // from -> phone number
-        // to -> ...
         // content -> user message
         const keyword = content.trim().toLowerCase()
         const responseText = ""
